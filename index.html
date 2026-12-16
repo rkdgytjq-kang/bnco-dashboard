@@ -312,6 +312,136 @@
     .brow .bq, .cbar { display: none; }
     .cube-search { margin-left: 0; width: 100%; }
   }
+
+  /* ══════════════════════════════════════════════════════════════
+     v5.0 — 모션 · 레이아웃 다듬기 (2026-12-16)
+     위쪽 기존 규칙을 덮어쓰는 층. 이 블록만 지우면 v4.1 모습으로 돌아간다.
+     ══════════════════════════════════════════════════════════════ */
+  :root { --ease: cubic-bezier(.2,.7,.2,1); --shadow-1: 0 1px 2px rgba(20,30,50,.04), 0 6px 18px -12px rgba(20,30,50,.18);
+          --shadow-2: 0 2px 4px rgba(20,30,50,.05), 0 16px 32px -18px rgba(20,30,50,.30); --accent-deep: #1d4fb8; }
+
+  /* 떠 있는 둥근 사이드바 */
+  .main { grid-template-columns: 236px 1fr; }
+  .sidebar { margin: 14px 0 14px 14px; border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-1);
+             top: 114px; height: calc(100vh - 128px); }
+  .nav-item { position: relative; border-left: none; margin: 1px 8px; border-radius: 9px; padding: 8px 12px;
+              transition: background .18s var(--ease), color .18s var(--ease), transform .18s var(--ease); }
+  .nav-item:hover { border-left: none; transform: translateX(2px); }
+  .nav-item.active { border-left: none; font-weight: 600; }
+  .nav-item.active::before { content: ''; position: absolute; left: -8px; top: 7px; bottom: 7px; width: 4px;
+              border-radius: 0 4px 4px 0; background: var(--accent); animation: navBar .32s var(--ease) both; }
+  @keyframes navBar { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+  .nav-group-btn { margin: 1px 8px; padding: 9px 12px; border-radius: 9px; }
+  .nav-group-btn:hover { background: var(--surface2); }
+  .nav-group-arrow { transition: transform .25s var(--ease); }
+  .nav-children.open { animation: riseIn .28s var(--ease) both; }
+
+  /* 카드 공통: 둥글게 + 부드러운 그림자 + 살짝 뜨는 호버 */
+  .channel-card, .sc-secondary, .trend-card { border-radius: 16px; box-shadow: var(--shadow-1);
+              transition: transform .22s var(--ease), box-shadow .22s var(--ease), border-color .2s; }
+  .channel-card:hover, .sc-secondary:hover, .trend-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+  .sc-secondary { opacity: 1; }
+  .ch-d-cell, .brand-cell { border-radius: 10px; }
+  .bar-track { height: 4px; } .cbar { height: 7px; }
+
+  /* 대표 KPI 카드: 채운 그라데이션 */
+  .sc-primary { border: none; border-radius: 18px; color: #fff; position: relative; overflow: hidden;
+              background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+              box-shadow: 0 14px 28px -16px rgba(47,111,224,.75);
+              transition: transform .22s var(--ease), box-shadow .22s var(--ease); }
+  .sc-primary::after { content: ''; position: absolute; right: -60px; top: -80px; width: 220px; height: 220px; border-radius: 50%;
+              background: radial-gradient(circle, rgba(255,255,255,.22), rgba(255,255,255,0) 70%); pointer-events: none; }
+  .sc-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -16px rgba(47,111,224,.85); }
+  .sc-primary .sc-label, .sc-primary .sc-sub { color: rgba(255,255,255,.82); }
+  .sc-primary .sc-value { color: #fff !important; font-size: 30px; }
+  .sc-primary .sc-chev { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.95); color: var(--accent);
+              display: flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 0;
+              transition: transform .25s var(--ease); position: relative; z-index: 1; }
+  .sc-primary .brand-panel { border-top-color: rgba(255,255,255,.22); position: relative; z-index: 1; }
+  .sc-primary.open .brand-panel { animation: riseIn .3s var(--ease) both; }
+  .sc-primary .brand-cell { background: rgba(255,255,255,.14); }
+  .sc-primary .brand-cell .b-name, .sc-primary .brand-cell .b-share { color: rgba(255,255,255,.8); }
+  .sc-primary .brand-cell .b-rev { color: #fff !important; }
+
+  /* 알약형 전환 버튼 */
+  .axis-bar, .view-toggle { border-radius: 999px; padding: 4px; box-shadow: var(--shadow-1); }
+  .axis-btn, .view-btn { border-radius: 999px; transition: background .2s var(--ease), color .2s var(--ease), transform .12s; }
+  .axis-btn.active { background: var(--accent); color: #fff; box-shadow: 0 6px 14px -8px rgba(47,111,224,.9); }
+  .axis-btn.active .adot { background: #fff; }
+  .view-btn.active { background: var(--accent); color: #fff; border: none; }
+  .axis-btn:active, .view-btn:active, .m-btn:active, .filter-btn:active, .export-btn:active { transform: scale(.96); }
+  .m-btn, .filter-btn, .export-btn { transition: all .18s var(--ease); }
+  .m-btn:hover, .filter-btn:hover { transform: translateY(-1px); }
+  .badge-live { transition: all .18s var(--ease); }
+  .badge-live:hover { transform: translateY(-1px); }
+
+  /* 상세 패널: 다시 그리지 않고 부드럽게 펼침 */
+  .detail-panel { display: grid; grid-template-rows: 0fr; padding: 0 20px; border-top-color: transparent; overflow: hidden;
+              transition: grid-template-rows .34s var(--ease), padding .34s var(--ease), border-color .34s; }
+  .detail-panel > .ch-detail-grid { min-height: 0; overflow: hidden; }
+  .detail-panel.open { display: grid; grid-template-rows: 1fr; padding: 20px; border-top-color: var(--border); }
+  .cube-row.open .cube-drill { animation: riseIn .3s var(--ease) both; }
+  .cube-row > button { transition: background .15s, transform .18s var(--ease); }
+  .cube-row > button:hover { transform: translateX(2px); }
+  .cube-chev, .sc-chev { transition: transform .25s var(--ease); }
+
+  /* 월별 매출 추이 (미니 막대) */
+  .trend-card { background: var(--surface); border: 1px solid var(--border); padding: 16px 18px 12px; margin: -8px 0 24px; }
+  .trend-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .trend-title { font-size: 14px; font-weight: 600; }
+  .trend-title small { font-weight: 400; color: var(--text3); font-size: 12px; margin-left: 6px; }
+  .trend-meta { font-size: 12.5px; color: var(--text2); font-family: 'DM Mono', monospace; }
+  .trend-meta b { color: var(--neu); }
+  .trend-bars { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; align-items: end; }
+  .tr-col { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; }
+  .tr-col:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .tr-barwrap { width: 100%; max-width: 44px; height: 96px; display: flex; align-items: flex-end; }
+  .tr-bar { display: block; width: 100%; border-radius: 999px; background: rgba(47,111,224,.28); transform-origin: bottom;
+              transition: background .2s, transform .2s var(--ease); }
+  .tr-col:hover .tr-bar { background: rgba(47,111,224,.5); transform: scaleX(1.06); }
+  .tr-col.on .tr-bar { background: linear-gradient(180deg, var(--accent), var(--accent-deep)); }
+  .tr-col.neg .tr-bar { background: rgba(209,56,43,.45); }
+  .tr-col.empty .tr-bar { background: repeating-linear-gradient(135deg, rgba(20,30,50,.16) 0 2px, transparent 2px 6px);
+              border: 1px solid rgba(20,30,50,.10); }
+  .tr-lab { font-size: 12px; color: var(--text3); font-family: 'DM Mono', monospace; }
+  .tr-col.on .tr-lab { color: var(--accent); font-weight: 600; }
+  .tr-tip { position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 4px); background: var(--text); color: #fff;
+              font-size: 12px; font-family: 'DM Mono', monospace; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+              opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s var(--ease); z-index: 5; }
+  .tr-col:hover .tr-tip, .tr-col:focus-visible .tr-tip { opacity: 1; transform: translate(-50%, -4px); }
+
+  /* 화면 전환 등장 효과 — #content 에 .enter 가 붙어 있는 동안만 */
+  @keyframes riseIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes blurIn { from { opacity: 0; transform: translateY(14px); filter: blur(7px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes growX  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes growY  { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .content.enter > * { animation: blurIn .5s var(--ease) both; }
+  .content.enter > *:nth-child(2) { animation-delay: .05s; } .content.enter > *:nth-child(3) { animation-delay: .10s; }
+  .content.enter > *:nth-child(4) { animation-delay: .15s; } .content.enter > *:nth-child(5) { animation-delay: .20s; }
+  .content.enter > *:nth-child(n+6) { animation-delay: .25s; }
+  .content.enter .channel-card, .content.enter .cube-row { animation: riseIn .45s var(--ease) both; animation-delay: calc(var(--i, 0) * 32ms + 200ms); }
+  .content.enter .bar-fill, .content.enter .cbar > i { transform-origin: left; animation: growX .7s var(--ease) .35s both; }
+  .content.enter .tr-bar { animation: growY .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms + 180ms); }
+  .loading { animation: riseIn .3s var(--ease) both; }
+
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { margin: 12px; height: auto; top: 0; }
+    .trend-bars { gap: 4px; } .tr-barwrap { height: 72px; }
+    .axis-bar { border-radius: 18px; } .tr-lab { font-size: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media print {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .sc-primary { background: #fff !important; border: 1px solid #c9d0dc !important; box-shadow: none !important; }
+    .sc-primary::after { display: none; }
+    .sc-primary, .sc-primary * { color: #161c28 !important; }
+    .sc-primary .brand-cell { background: #eef1f7 !important; }
+    .channel-card, .sc-secondary, .trend-card, .sidebar { box-shadow: none !important; }
+    .tr-tip { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -1416,6 +1546,121 @@ function exportPDF() {
 
 // (목표 달성률 기능 제거됨 v2.1)
 
+// ══════════════════════════════════════════════════════════════
+//  v5.0 — 모션 · 월별 추이 (2026-12-16)
+//  기존 함수는 건드리지 않고 바깥에서 감싼다. 이 블록만 지우면 v4.1 동작으로 돌아간다.
+// ══════════════════════════════════════════════════════════════
+const REDUCE_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+let animNext = true;      // 다음 렌더에서 등장 효과를 재생할지 (기간·세그먼트·화면 전환 때만 true)
+let enterTimer = null;
+
+/** 숫자를 0에서 목표값까지 굴린다. "12.34억", "+19.8%", "1,234만" 형태를 그대로 유지 */
+function countUp(root) {
+  root.querySelectorAll('.sc-value, .sc-value2, .tr-total').forEach(el => {
+    if (el.children.length) return;
+    const txt = el.textContent;
+    const m = txt.match(/-?[\d,]+(?:\.\d+)?/);
+    if (!m) return;
+    const target = parseFloat(m[0].replace(/,/g, ''));
+    if (!isFinite(target) || target === 0) return;
+    const dec  = (m[0].split('.')[1] || '').length;
+    const pre  = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length);
+    const t0 = performance.now(), dur = 750;
+    const step = now => {
+      if (!el.isConnected) return;
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      if (p >= 1) { el.textContent = txt; return; }
+      el.textContent = pre + (target * e).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + post;
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+/** 렌더 직후 호출: 전환일 때만 등장 효과를 붙였다가 끝나면 뗀다 (카드 펼침·검색 때 다시 재생되지 않게) */
+function postRender() {
+  const c = document.getElementById('content');
+  if (!c) return;
+  clearTimeout(enterTimer);
+  c.classList.remove('enter');
+  if (animNext && !REDUCE_MOTION) {
+    c.querySelectorAll('.channel-card, .cube-row').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 16)));
+    c.querySelectorAll('.tr-col').forEach((el, i) => el.style.setProperty('--i', i));
+    void c.offsetWidth;                 // 강제 리플로우 → 같은 클래스를 다시 붙여도 애니메이션이 재생됨
+    c.classList.add('enter');
+    countUp(c);
+    enterTimer = setTimeout(() => c.classList.remove('enter'), 1700);
+  }
+  animNext = false;
+}
+
+// ── 월별 매출 추이 ─────────────────────────────────────────────
+const TREND_PERIODS = ['1Q합계','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+const TREND_QUARTER = { '2Q소계':['4월','5월','6월'], '3Q소계':['7월','8월','9월'], '4Q소계':['10월','11월','12월'] };
+
+function trendPick(p) {
+  const b = document.querySelector('.m-btn[data-period="' + p + '"]');
+  if (b) setPeriod(p, b);
+}
+
+function buildTrend(chs) {
+  if (!ALL_PERIOD_DATA || !Object.keys(ALL_PERIOD_DATA).length) return '';
+  const names = chs.map(d => d.ch);
+  let total = 0;
+  const vals = TREND_PERIODS.map(p => {
+    let s = 0;
+    names.forEach(ch => { const o = ALL_PERIOD_DATA[ch]; if (o && o.byPeriod[p]) s += o.byPeriod[p].rev || 0; });
+    total += s;
+    return p === '1Q합계' ? s / 3 : s;       // 1Q는 3개월 합계라 월평균으로 맞춰 비교
+  });
+  const max = Math.max.apply(null, vals.map(v => Math.abs(v)).concat([1]));
+  const act = new Set(isCombo(activePeriod) ? COMBO_PERIOD[activePeriod] : (TREND_QUARTER[activePeriod] || [activePeriod]));
+  const cols = TREND_PERIODS.map((p, i) => {
+    const v = vals[i], empty = !v;
+    const h = empty ? 30 : Math.max(7, Math.abs(v) / max * 100);
+    const lab = p === '1Q합계' ? '1Q' : p;
+    const tip = (p === '1Q합계' ? '1Q 월평균 ' : p + ' ') + (empty ? '데이터 없음' : fmtM(v));
+    return `<button class="tr-col ${empty ? 'empty' : ''} ${act.has(p) ? 'on' : ''} ${v < 0 ? 'neg' : ''}" onclick="trendPick('${p}')" aria-label="${tip}">
+      <span class="tr-tip">${tip}</span>
+      <span class="tr-barwrap"><i class="tr-bar" style="height:${h.toFixed(1)}%"></i></span>
+      <span class="tr-lab">${lab}</span></button>`;
+  }).join('');
+  const scope = activeGrp === 'ALL' ? '전체 채널' : activeGrp;
+  return `<div class="trend-card">
+    <div class="trend-head">
+      <div class="trend-title">월별 매출 추이<small>${scope} · 막대를 누르면 그 달로 이동 · 1Q는 월평균</small></div>
+      <div class="trend-meta">연 누적 <b class="tr-total">${fmtM(total)}</b></div>
+    </div>
+    <div class="trend-bars">${cols}</div>
+  </div>`;
+}
+
+// ── 기존 함수 감싸기 ───────────────────────────────────────────
+{
+  const _renderContent = renderContent, _renderCubeView = renderCubeView, _buildSummary = buildSummary;
+  renderContent  = function () { _renderContent.apply(this, arguments);  postRender(); };
+  renderCubeView = function () { _renderCubeView.apply(this, arguments); postRender(); };
+  buildSummary   = function (chs) { return _buildSummary(chs) + buildTrend(chs); };
+
+  // 화면이 '바뀌는' 동작에서만 등장 효과를 켠다
+  ['setPeriod', 'setGrp', 'setView', 'setMainView', 'setCubeFilter', 'resetCubeFilters', 'loadData'].forEach(name => {
+    const f = window[name];
+    if (typeof f !== 'function') return;
+    window[name] = function () { animNext = true; return f.apply(this, arguments); };
+  });
+
+  // 카드 펼침: 전체를 다시 그리지 않고 해당 카드만 열고 닫는다 (CSS 전환이 부드럽게 보이도록)
+  toggleCard = function (ch) {
+    if (openCards.has(ch)) openCards.delete(ch); else openCards.add(ch);
+    const card = Array.prototype.find.call(document.querySelectorAll('#content .channel-card'), el => {
+      const nm = el.querySelector('.ch-name'); return nm && nm.textContent === ch;
+    });
+    const panel = card && card.querySelector('.detail-panel');
+    if (!panel) { renderContent(); return; }
+    panel.classList.toggle('open', openCards.has(ch));
+  };
+}
+
 // ── INIT ──────────────────────────────────────────────────────
 loadData();
 </script>
@@ -1428,6 +1673,19 @@ loadData();
       <button class="cl-close" onclick="closeChangelog()">✕</button>
     </div>
 
+    <div class="cl-entry">
+      <div class="cl-ver">
+        <span class="cl-badge major">v5.0</span>
+        <span class="cl-date">2026-12-16</span>
+      </div>
+      <ul class="cl-items">
+        <li class="new"><b>화면 전환 효과</b> — 기간·세그먼트·탭을 바꾸면 카드가 순서대로 떠오르고 숫자가 0에서 올라옴</li>
+        <li class="new"><b>월별 매출 추이</b> 막대 추가 — 데이터 없는 달은 빗금, 막대를 누르면 그 달로 이동</li>
+        <li class="new">채널 카드 상세가 <b>부드럽게 펼쳐짐</b> (전체를 다시 그리지 않음)</li>
+        <li class="fix">매출 합계 카드 강조, 둥근 사이드바·알약형 전환 버튼, 카드 호버 반응</li>
+        <li class="fix">움직임 줄이기 설정과 PDF 인쇄에서는 효과가 자동으로 꺼짐</li>
+      </ul>
+    </div>
     <div class="cl-entry">
       <div class="cl-ver">
         <span class="cl-badge major">v4.0</span>
