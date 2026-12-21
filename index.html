@@ -431,6 +431,11 @@
     .axis-bar { border-radius: 18px; } .tr-lab { font-size: 11px; }
   }
   /* v5.1 — 모바일 채널 카드 잘림 수정 */
+  @media (min-width: 901px) and (max-width: 1180px) {
+    .channel-header, .col-header { grid-template-columns: minmax(0,1fr) repeat(4,104px); }
+    .ch-name { word-break: keep-all; overflow-wrap: anywhere; }
+    .metric-main, .metric-pct { white-space: nowrap; }
+  }
   @media (max-width: 560px) {
     .channel-header, .col-header { grid-template-columns: minmax(0,1fr) 82px 78px; padding: 12px 14px; gap: 8px; }
     .channel-name-wrap { min-width: 0; }
