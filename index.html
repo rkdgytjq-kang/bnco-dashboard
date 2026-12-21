@@ -430,6 +430,17 @@
     .trend-bars { gap: 4px; } .tr-barwrap { height: 72px; }
     .axis-bar { border-radius: 18px; } .tr-lab { font-size: 11px; }
   }
+  /* v5.1 — 모바일 채널 카드 잘림 수정 */
+  @media (max-width: 560px) {
+    .channel-header, .col-header { grid-template-columns: minmax(0,1fr) 82px 78px; padding: 12px 14px; gap: 8px; }
+    .channel-name-wrap { min-width: 0; }
+    .ch-brand { white-space: nowrap; }
+    .ch-name { font-size: 14.5px; word-break: keep-all; overflow-wrap: anywhere; }
+    .metric-main { font-size: 14.5px; white-space: nowrap; }
+    .metric-pct { font-size: 12px; white-space: nowrap; }
+    .axis-bar { flex-wrap: nowrap; max-width: 100%; }
+    .axis-btn { font-size: 13px; padding: 8px 10px; gap: 5px; white-space: nowrap; }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
